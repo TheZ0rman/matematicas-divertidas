@@ -2,102 +2,383 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sumas | Matemáticas Divertidas</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/suma.css">
+
+
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand:wght@400;700&family=Comic+Neue:wght@400;700&display=swap">
 </head>
 <body>
     <header class="user-header">
-        <div class="user-info profile-btn">
-            <img id="menu-avatar" src="../assets/img/avatars/avatar1.png" alt="Avatar">
-            <span id="menu-nombre"></span>
-        </div>
+        <button id="back-button" class="back-btn">
+            Menú
+        </button>
         <div class="progreso">
-            <p>Progreso: <span id="porcentaje">0%</span></p>
-            <div class="barra-progreso">
-                <div class="relleno"></div>
+            <div class="actividades-completadas">
+                <span class="correct-count" id="correct-count">0</span>
+                <span class="separator">/</span>
+                <span class="incorrect-count" id="incorrect-count">0</span>
             </div>
         </div>
     </header>
 
-    <div class="suma-container">
-        <div class="activity-header">
+    <!-- Contenido principal -->
+    <div class="menu-container">
+        <div class="welcome-panel">
+            <br><br><br><br>
             <h1>¡Aprende a Sumar!</h1>
-            <div class="level-selector">
-                <button class="level-btn" data-level="1">Nivel 1</button>
-                <button class="level-btn" data-level="2">Nivel 2</button>
-                <button class="level-btn" data-level="3">Nivel 3</button>
+            <div class="instruction-box">
+                <p>Las sumas son como juntar tus juguetes favoritos:</p>
+                <div class="example">
+                    <span class="example-number">3</span> 
+                    <span class="example-operator">+</span> 
+                    <span class="example-number">2</span> 
+                    <span class="example-operator">=</span> 
+                    <span class="example-number">5</span>
+                </div>
+                <ul>
+                    <li>✅ Usa tus dedos para contar</li>
+                    <li>✅ Dibuja puntos y júntalos</li>
+                    <li>✅ Imagina que son caramelos</li>
+                </ul>
+            </div>
+            <div class="character-speech">
+                <img id="menu-avatar" src="../assets/img/avatars/avatar8.png" alt="Avatar">
+                <div class="speech-bubble">¡Tú puedes! Cada suma es una pequeña aventura.</div>
+            </div>
+ 
+            <div class="decoration">
+                <div class="math-icon">➕</div>
+                <div class="math-icon">🧮</div>
             </div>
         </div>
 
-        <div class="timer-container" id="timer-container">
-            <div class="timer-bar" id="timer-bar"></div>
-        </div>
+        <div class="activities-panel">
+            <h2>Practicar Sumas</h2>
+            
+            <div class="level-selector">
+                <button class="level-btn active" data-level="1">Nivel 1 (60s)</button>
+                <button class="level-btn" data-level="2">Nivel 2 (30s)</button>
+                <button class="level-btn" data-level="3">Nivel 3 (20s)</button>
+            </div>
 
-        <div class="game-area">
-            <div class="exercise-display">
-                <div class="exercise">
-                    <span class="number" id="num1">5</span>
-                    <span class="operator">+</span>
-                    <span class="number" id="num2">3</span>
-                    <span class="operator">=</span>
-                    <input type="number" id="answer" class="answer-input" min="0" max="20">
+            <div class="timer-container" id="timer-container">
+                <div class="timer-bar" id="timer-bar"></div>
+                <span class="timer-text" id="timer-text">60</span>
+            </div>
+
+            <div class="suma-exercise">
+                <div class="operation">
+                    <span id="num1">5</span>
+                    <span>+</span>
+                    <span id="num2">3</span>
+                    <span>=</span>
+                    <input type="number" id="answer" min="0" max="20">
                 </div>
-                <div class="visual-help">
+                
+                <div class="counters-container">
                     <div class="counters" id="counters1"></div>
                     <span class="operator">+</span>
                     <div class="counters" id="counters2"></div>
                 </div>
             </div>
 
-            <div class="feedback">
+            <div class="suma-feedback">
                 <div id="result-message"></div>
-                <div class="stars">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                </div>
-                <div class="score">
-                    Puntos: <span id="points">0</span>
-                </div>
             </div>
-        </div>
 
-        <div class="help-box" id="help-box">
-            <h3>¿Cómo sumar?</h3>
-            <div id="help-content"></div>
-            <button id="close-help" class="control-btn">Entendido</button>
-        </div>
-
-        <div class="controls">
-            <button id="check-btn" class="control-btn">Comprobar</button>
-            <button id="next-btn" class="control-btn">Siguiente</button>
-            <button id="help-btn" class="control-btn">Ayuda</button>
-        </div>
-
-        <div class="number-pad">
-            <button class="num-btn">1</button>
-            <button class="num-btn">2</button>
-            <button class="num-btn">3</button>
-            <button class="num-btn">4</button>
-            <button class="num-btn">5</button>
-            <button class="num-btn">6</button>
-            <button class="num-btn">7</button>
-            <button class="num-btn">8</button>
-            <button class="num-btn">9</button>
-            <button class="num-btn">0</button>
-            <button class="num-btn" id="clear-btn">⌫</button>
+            <div class="suma-controls">
+                <button id="check-btn" class="btn-guardar">Comprobar</button>
+                <button id="next-btn" class="btn-guardar" style="display:none;">Siguiente</button>
+            </div>
         </div>
     </div>
 
-    <audio id="correct-sound" src="../assets/sounds/correct.mp3"></audio>
-    <audio id="wrong-sound" src="../assets/sounds/wrong.mp3"></audio>
-    <audio id="success-sound" src="../assets/sounds/success.mp3"></audio>
-    <audio id="tick-sound" src="../assets/sounds/tick.mp3"></audio>
-    <audio id="timeup-sound" src="../assets/sounds/timeup.mp3"></audio>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Aplicar tema y color guardados
+        const tema = localStorage.getItem("tema") || "pastel";
+        const color = localStorage.getItem("color") || "verde";
+        applyTheme(tema);
+        applyAccentColor(color);
+        
+        // Elementos del juego
+        const elements = {
+            num1: document.getElementById("num1"),
+            num2: document.getElementById("num2"),
+            answer: document.getElementById("answer"),
+            checkBtn: document.getElementById("check-btn"),
+            nextBtn: document.getElementById("next-btn"),
+            resultMessage: document.getElementById("result-message"),
+            correctCount: document.getElementById("correct-count"),
+            incorrectCount: document.getElementById("incorrect-count"),
+            counters1: document.getElementById("counters1"),
+            counters2: document.getElementById("counters2"),
+            levelButtons: document.querySelectorAll(".level-btn"),
+            timerContainer: document.getElementById("timer-container"),
+            timerBar: document.getElementById("timer-bar"),
+            timerText: document.getElementById("timer-text"),
+            backButton: document.getElementById("back-button")
+        };
 
-    <script src="../js/main.js"></script>
+        // Variables del juego
+        const gameState = {
+            currentLevel: 1,
+            num1: 0,
+            num2: 0,
+            correctAnswer: 0,
+            timer: null,
+            timeLeft: 0,
+            levels: {
+                1: { min: 1, max: 5, time: 60 },
+                2: { min: 3, max: 15, time: 30 },
+                3: { min: 5, max: 18, time: 20 }
+            },
+            stats: JSON.parse(localStorage.getItem("stats")) || {
+                sumas: { correctas: 0, incorrectas: 0 },
+                restas: { correctas: 0, incorrectas: 0 },
+                multiplicacion: { correctas: 0, incorrectas: 0 },
+                division: { correctas: 0, incorrectas: 0 },
+                totalActividades: 0,
+                totalCorrectas: 0
+            }
+        };
+
+        // Iniciar juego
+        initGame();
+
+        // Event listeners
+        elements.checkBtn.addEventListener("click", checkAnswer);
+        elements.nextBtn.addEventListener("click", nextExercise);
+        elements.answer.addEventListener("keypress", (e) => e.key === "Enter" && checkAnswer());
+        elements.backButton.addEventListener("click", () => window.location.href = "../menu.html");
+        
+        elements.levelButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                gameState.currentLevel = parseInt(btn.dataset.level);
+                elements.levelButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                initGame();
+            });
+        });
+
+        function initGame() {
+            clearTimer();
+            
+            const level = gameState.levels[gameState.currentLevel];
+            gameState.timeLeft = level.time;
+            
+            updateTimerDisplay();
+            updateScoreDisplay();
+            generateExercise();
+            startTimer();
+        }
+
+        function clearTimer() {
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+                gameState.timer = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            elements.timerText.textContent = gameState.timeLeft;
+            elements.timerBar.style.width = "100%";
+            elements.timerBar.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary');
+        }
+
+        function updateScoreDisplay() {
+            elements.correctCount.textContent = gameState.stats.sumas.correctas;
+            elements.incorrectCount.textContent = gameState.stats.sumas.incorrectas;
+        }
+
+        function generateExercise() {
+            const level = gameState.levels[gameState.currentLevel];
+            gameState.num1 = getRandomInt(level.min, level.max);
+            gameState.num2 = getRandomInt(level.min, level.max);
+            gameState.correctAnswer = gameState.num1 + gameState.num2;
+            
+            elements.num1.textContent = gameState.num1;
+            elements.num2.textContent = gameState.num2;
+            elements.answer.value = "";
+            elements.answer.focus();
+            
+            elements.resultMessage.textContent = "";
+            elements.resultMessage.className = "";
+            elements.nextBtn.style.display = "none";
+            elements.checkBtn.style.display = "inline-block";
+            
+            createCounters(elements.counters1, gameState.num1);
+            createCounters(elements.counters2, gameState.num2);
+        }
+
+        function startTimer() {
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                updateTimerDisplay();
+                
+                const percentage = (gameState.timeLeft / gameState.levels[gameState.currentLevel].time) * 100;
+                elements.timerBar.style.width = `${percentage}%`;
+                
+                if (gameState.timeLeft <= 10) {
+                    elements.timerBar.style.backgroundColor = "#E74C3C";
+                }
+                
+                if (gameState.timeLeft <= 0) {
+                    clearTimer();
+                    showResult(`¡Tiempo! La respuesta es ${gameState.correctAnswer}`, false);
+                    updateStats(false);
+                }
+            }, 1000);
+        }
+
+        function createCounters(container, count) {
+            container.innerHTML = "";
+            for (let i = 0; i < count; i++) {
+                const counter = document.createElement("div");
+                counter.className = "counter";
+                counter.textContent = i + 1;
+                container.appendChild(counter);
+            }
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseInt(elements.answer.value);
+            const correctSound = document.getElementById("correct-sound");
+            const incorrectSound = document.getElementById("incorrect-sound");
+
+
+            
+            if (isNaN(userAnswer)) {
+                showResult("¡Escribe un número!", false);
+                return;
+            }
+            
+            clearTimer();
+            
+            if (userAnswer === gameState.correctAnswer) {
+                correctSound.currentTime = 0; // Reinicia el sonido si ya estaba reproduciéndose
+                correctSound.play().catch(e => console.log("No se pudo reproducir el sonido:", e));
+                showResult("¡Correcto! 🎉", true);
+            } else {
+                showResult(`¡Oops! La respuesta es ${gameState.correctAnswer}`, false);
+                incorrectSound.currentTime = 0; // Reinicia el sonido si ya estaba reproduciéndose
+                incorrectSound.play().catch(e => console.log("No se pudo reproducir el sonido:", e));
+            }
+        }
+
+        function showResult(message, isCorrect) {
+            elements.resultMessage.textContent = message;
+            elements.resultMessage.className = isCorrect ? "correct" : "wrong";
+            elements.checkBtn.style.display = "none";
+            elements.nextBtn.style.display = "inline-block";
+            updateStats(isCorrect);
+        }
+
+        function updateStats(isCorrect) {
+            gameState.stats.totalActividades += 1;
+            
+            if (isCorrect) {
+                gameState.stats.sumas.correctas += 1;
+                gameState.stats.totalCorrectas += 1;
+            } else {
+                gameState.stats.sumas.incorrectas += 1;
+            }
+
+            localStorage.setItem("stats", JSON.stringify(gameState.stats));
+            updateScoreDisplay();
+        }
+
+        function nextExercise() {
+            initGame();
+        }
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /* ======= Funciones para aplicar tema y color ======= */
+        function applyTheme(tema) {
+            const body = document.body;
+            switch (tema) {
+                case "pastel":
+                    body.style.backgroundColor = "#E2F0F9";
+                    body.style.color = "#5E548E";
+                    break;
+                case "rosa":
+                    body.style.backgroundColor = "#ffc9e7";
+                    body.style.color = "";
+                    break;
+                case "azul":
+                    body.style.backgroundColor = "#D6EAF8";
+                    body.style.color = "";
+                    break;
+                case "arena":
+                    body.style.backgroundColor = "#FDEBD0";
+                    body.style.color = "";
+                    break;
+                case "lavanda":
+                    body.style.backgroundColor = "#EBDEF0";
+                    body.style.color = "";
+                    break;
+                case "contraste":
+                    body.style.backgroundColor = "#474747ff";
+                    body.style.color = "";
+                    break;
+                default:
+                    body.style.backgroundColor = "";
+                    body.style.color = "";
+            }
+        }
+
+        function applyAccentColor(color) {
+            let colorPrimario;
+            switch (color) {
+                case "azul": colorPrimario = "#5DADE2"; break;
+                case "naranja": colorPrimario = "#F5B041"; break;
+                case "morado": colorPrimario = "#9B59B6"; break;
+                case "rojo": colorPrimario = "#EC7063"; break;
+                case "turquesa": colorPrimario = "#48C9B0"; break;
+                case "verde":
+                default: colorPrimario = "#84A59D";
+            }
+
+            document.documentElement.style.setProperty('--color-primary', colorPrimario);
+
+            const elementsToUpdate = [
+                { selector: '.welcome-panel', property: 'background', value: `linear-gradient(135deg, ${colorPrimario}, ${lightenColor(colorPrimario, 20)})` },
+                { selector: '.user-header', property: 'backgroundColor', value: colorPrimario },
+                { selector: '.btn-guardar', property: 'backgroundColor', value: colorPrimario },
+                { selector: '.activities-panel h2', property: 'color', value: colorPrimario }
+            ];
+
+            elementsToUpdate.forEach(item => {
+                const elements = document.querySelectorAll(item.selector);
+                elements.forEach(el => el.style[item.property] = item.value);
+            });
+        }
+
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+
+            return `#${(
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            ).toString(16).slice(1)}`;
+        }
+    });
+    </script>
+    <audio id="correct-sound" src="../assets/sounds/correcto.mp3" preload="auto"></audio>
+    <audio id="incorrect-sound" src="../assets/sounds/incorrecto.mp3" preload="auto"></audio>
+
+
 </body>
 </html>

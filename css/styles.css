@@ -462,3 +462,43 @@ input:checked + .slider:before {
         justify-content: space-between;
     }
 }
+/* Estilos para el control de sonido */
+.sound-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mute-btn {
+    background: none;
+    border: 2px solid currentColor;
+    border-radius: 30px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mute-btn:hover {
+    transform: scale(1.05);
+}
+
+.mute-btn .sound-icon {
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.mute-btn .sound-text {
+    font-family: 'Comic Neue', cursive;
+    font-size: 16px;
+}
+
+.mute-btn.muted {
+    opacity: 0.7;
+}
+
+.mute-btn.muted .sound-icon {
+    transform: rotate(-45deg);
+}

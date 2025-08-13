@@ -1,52 +1,667 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Multiplicaciones | Matemáticas Divertidas</title>
-  <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Multiplicación | Matemáticas Divertidas</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/suma.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand:wght@400;700&family=Comic+Neue:wght@400;700&display=swap">
+    <style>
+       
+        /* Estilos para el modal de ayuda */
+        .help-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .help-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-help {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .multiplication-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+            gap: 5px;
+            margin: 15px 0;
+            justify-items: center;
+        }
+        
+        .grid-cell {
+            width: 30px;
+            height: 30px;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .step-container {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #5DADE2;
+        }
+        
+        .help-btn {
+            background-color: #FFA500;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .navigation-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .nav-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #5DADE2;
+            color: white;
+        }
+        
+        .highlight {
+            background-color: #FFD700 !important;
+            transition: background-color 0.3s;
+        }
+        
+        .current-step {
+            border: 2px solid #5DADE2;
+        }
+        
+        .sum-example {
+            font-size: 18px;
+            margin: 10px 0;
+            padding: 8px;
+            background-color: #e6f7ff;
+            border-radius: 5px;
+            text-align: center;
+            font-family: 'Patrick Hand', cursive;
+        }
+    </style>
 </head>
 <body>
-  <header class="user-header">
-    <div class="user-info">
-      <img id="menu-avatar" src="assets/img/avatars/avatar1.png" alt="Avatar">
-      <div>
-        <div id="menu-nombre" class="menu-nombre">Niño</div>
-        <div class="small">Actividad: Multiplicaciones</div>
-      </div>
+    <header class="user-header">
+        <button id="back-button" class="back-btn">
+            Menú
+        </button>
+        <div class="progreso">
+            <div class="actividades-completadas">
+                <span class="correct-count" id="correct-count">0</span>
+                <span class="separator">/</span>
+                <span class="incorrect-count" id="incorrect-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <div class="menu-container">
+        <div class="welcome-panel">
+            <br><br><br><br>
+            <h1>¡Aprende a Multiplicar!</h1>
+            <div class="instruction-box">
+                <p>La multiplicación es como sumar varias veces lo mismo:</p>
+                <div class="example">
+                    <span class="example-number">3</span> 
+                    <span class="example-operator">×</span> 
+                    <span class="example-number">2</span> 
+                    <span class="example-operator">=</span> 
+                    <span class="example-number">6</span>
+                </div>
+                <ul>
+                    <li>✅ Usa grupos de objetos iguales</li>
+                    <li>✅ Dibuja filas y columnas</li>
+                    <li>✅ Imagina que son cajas con dulces</li>
+                </ul>
+            </div>
+            <div class="character-speech">
+                <img id="menu-avatar" src="../assets/img/avatars/avatar8.png" alt="Avatar">
+                <div class="speech-bubble">¡Tú puedes! La multiplicación es magia matemática.</div>
+            </div>
+ 
+            <div class="decoration">
+                <div class="math-icon">✖️</div>
+                <div class="math-icon">🧮</div>
+            </div>
+        </div>
+
+        <div class="activities-panel">
+            <h2>Practicar Multiplicación</h2>
+            
+            <div class="level-selector">
+                <button class="level-btn active" data-level="1">Nivel 1 (60s)</button>
+                <button class="level-btn" data-level="2">Nivel 2 (30s)</button>
+                <button class="level-btn" data-level="3">Nivel 3 (20s)</button>
+            </div>
+
+            <div class="timer-container" id="timer-container">
+                <div class="timer-bar" id="timer-bar"></div>
+                <span class="timer-text" id="timer-text">60</span>
+            </div>
+
+            <div class="suma-exercise">
+                <div class="operation">
+                    <span id="num1">3</span>
+                    <span>×</span>
+                    <span id="num2">2</span>
+                    <span>=</span>
+                    <input type="number" id="answer" min="0" max="100">
+                </div>
+                
+                <div class="counters-container">
+                    <div class="counters" id="counters1"></div>
+                    <span class="operator">×</span>
+                    <div class="counters" id="counters2"></div>
+                </div>
+                
+                <button id="help-btn" class="help-btn">¿Necesitas ayuda?</button>
+            </div>
+
+            <div class="suma-feedback">
+                <div id="result-message"></div>
+            </div>
+
+            <div class="suma-controls">
+                <button id="check-btn" class="btn-guardar">Comprobar</button>
+                <button id="next-btn" class="btn-guardar" style="display:none;">Siguiente</button>
+            </div>
+        </div>
     </div>
-    <div class="progreso">
-      <p>Progreso</p>
-      <div class="barra-progreso">
-        <div class="relleno" id="barra-actividad" style="width:0%"></div>
-      </div>
+
+    <!-- Modal de ayuda -->
+    <div id="help-modal" class="help-modal">
+        <div class="help-content">
+            <span class="close-help">&times;</span>
+            <h2>Ayuda con la Multiplicación</h2>
+            <p>Vamos a resolver <span id="help-num1">3</span> × <span id="help-num2">5</span> paso a paso:</p>
+            
+            <div id="step1" class="step-container current-step">
+                <div class="step-title">Paso 1: Entender la multiplicación</div>
+                <p><span id="current-num1">3</span> × <span id="current-num2">5</span> significa sumar el número <span id="sum-num1">3</span>, <span id="sum-num2">5</span> veces:</p>
+                <div id="sum-example" class="sum-example"></div>
+            </div>
+            
+            <div id="step2" class="step-container">
+                <div class="step-title">Paso 2: Visualizar con grupos</div>
+                <p>Podemos representarlo como <span id="rows-num">3</span> filas con <span id="cols-num">5</span> elementos cada una:</p>
+                <div id="visual-grid" class="multiplication-grid"></div>
+                <p>Total de elementos: <span id="total-elements">0</span></p>
+            </div>
+            
+            <div id="step3" class="step-container">
+                <div class="step-title">Paso 3: Resultado final</div>
+                <p>Por lo tanto:</p>
+                <div class="example" style="font-size: 24px; text-align: center;">
+                    <span id="final-num1">3</span> 
+                    <span>×</span> 
+                    <span id="final-num2">5</span> 
+                    <span>=</span> 
+                    <span id="final-result" style="color: green; font-weight: bold;">15</span>
+                </div>
+            </div>
+            
+            <div class="navigation-btns">
+                <button id="prev-step" class="nav-btn" disabled>Anterior</button>
+                <button id="next-step" class="nav-btn">Siguiente</button>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <main class="game-page">
-    <div class="game-area">
-      <div class="track">
-        <img src="assets/img/character.png" id="character" class="character" alt="Personaje">
-        <img src="assets/img/obstacle.png" id="obstacle" class="obstacle" alt="Obstáculo">
-      </div>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Aplicar tema y color guardados
+        const tema = localStorage.getItem("tema") || "pastel";
+        const color = localStorage.getItem("color") || "verde";
+        applyTheme(tema);
+        applyAccentColor(color);
+        
+        // Elementos del juego
+        const elements = {
+            num1: document.getElementById("num1"),
+            num2: document.getElementById("num2"),
+            answer: document.getElementById("answer"),
+            checkBtn: document.getElementById("check-btn"),
+            nextBtn: document.getElementById("next-btn"),
+            resultMessage: document.getElementById("result-message"),
+            correctCount: document.getElementById("correct-count"),
+            incorrectCount: document.getElementById("incorrect-count"),
+            counters1: document.getElementById("counters1"),
+            counters2: document.getElementById("counters2"),
+            levelButtons: document.querySelectorAll(".level-btn"),
+            timerContainer: document.getElementById("timer-container"),
+            timerBar: document.getElementById("timer-bar"),
+            timerText: document.getElementById("timer-text"),
+            backButton: document.getElementById("back-button"),
+            helpBtn: document.getElementById("help-btn"),
+            helpModal: document.getElementById("help-modal"),
+            closeHelp: document.querySelector(".close-help"),
+            helpNum1: document.getElementById("help-num1"),
+            helpNum2: document.getElementById("help-num2"),
+            visualGrid: document.getElementById("visual-grid"),
+            prevStepBtn: document.getElementById("prev-step"),
+            nextStepBtn: document.getElementById("next-step"),
+            step1: document.getElementById("step1"),
+            step2: document.getElementById("step2"),
+            step3: document.getElementById("step3"),
+            totalElements: document.getElementById("total-elements"),
+            sumExample: document.getElementById("sum-example"),
+            currentNum1: document.getElementById("current-num1"),
+            currentNum2: document.getElementById("current-num2"),
+            sumNum1: document.getElementById("sum-num1"),
+            sumNum2: document.getElementById("sum-num2"),
+            rowsNum: document.getElementById("rows-num"),
+            colsNum: document.getElementById("cols-num"),
+            finalNum1: document.getElementById("final-num1"),
+            finalNum2: document.getElementById("final-num2"),
+            finalResult: document.getElementById("final-result")
+        };
 
-      <div class="question-card">
-        <div id="question" class="question">¿Cuánto es 3 × 2 ?</div>
-        <div class="answers" id="answers"></div>
-      </div>
+        // Variables del juego
+        const gameState = {
+            currentLevel: 1,
+            num1: 0,
+            num2: 0,
+            correctAnswer: 0,
+            timer: null,
+            timeLeft: 0,
+            currentStep: 1,
+            levels: {
+                1: { min: 1, max: 5, time: 60 },
+                2: { min: 3, max: 10, time: 30 },
+                3: { min: 5, max: 12, time: 20 }
+            },
+            stats: JSON.parse(localStorage.getItem("stats")) || {
+                sumas: { correctas: 0, incorrectas: 0 },
+                restas: { correctas: 0, incorrectas: 0 },
+                multiplicacion: { correctas: 0, incorrectas: 0 },
+                division: { correctas: 0, incorrectas: 0 },
+                totalActividades: 0,
+                totalCorrectas: 0
+            }
+        };
 
-      <div class="controls">
-        <button id="nextLevel" class="btn-guardar" disabled>Siguiente obstáculo</button>
-        <button id="backMenu" class="btn-secondary">Volver al menú</button>
-      </div>
-    </div>
-  </main>
+        // Iniciar juego
+        initGame();
 
-  <audio id="sound-correct" src="assets/sounds/correct.mp3"></audio>
-  <audio id="sound-wrong" src="assets/sounds/wrong.mp3"></audio>
+        // Event listeners
+        elements.checkBtn.addEventListener("click", checkAnswer);
+        elements.nextBtn.addEventListener("click", nextExercise);
+        elements.answer.addEventListener("keypress", (e) => e.key === "Enter" && checkAnswer());
+        elements.backButton.addEventListener("click", () => window.location.href = "../menu.html");
+        elements.helpBtn.addEventListener("click", showHelp);
+        elements.closeHelp.addEventListener("click", hideHelp);
+        elements.prevStepBtn.addEventListener("click", prevStep);
+        elements.nextStepBtn.addEventListener("click", nextStep);
+        
+        elements.levelButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                gameState.currentLevel = parseInt(btn.dataset.level);
+                elements.levelButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                initGame();
+            });
+        });
 
-  <script src="js/main.js"></script>
-  <script src="js/game.js"></script>
-  <script>initActivity('multiplicaciones');</script>
+        function initGame() {
+            clearTimer();
+            
+            const level = gameState.levels[gameState.currentLevel];
+            gameState.timeLeft = level.time;
+            
+            updateTimerDisplay();
+            updateScoreDisplay();
+            generateExercise();
+            startTimer();
+        }
+
+        function clearTimer() {
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+                gameState.timer = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            elements.timerText.textContent = gameState.timeLeft;
+            elements.timerBar.style.width = "100%";
+            elements.timerBar.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary');
+        }
+
+        function updateScoreDisplay() {
+            elements.correctCount.textContent = gameState.stats.multiplicacion.correctas;
+            elements.incorrectCount.textContent = gameState.stats.multiplicacion.incorrectas;
+        }
+
+        function generateExercise() {
+            const level = gameState.levels[gameState.currentLevel];
+            gameState.num1 = getRandomInt(level.min, level.max);
+            gameState.num2 = getRandomInt(level.min, level.max);
+            gameState.correctAnswer = gameState.num1 * gameState.num2;
+            
+            elements.num1.textContent = gameState.num1;
+            elements.num2.textContent = gameState.num2;
+            elements.answer.value = "";
+            elements.answer.focus();
+            
+            elements.resultMessage.textContent = "";
+            elements.resultMessage.className = "";
+            elements.nextBtn.style.display = "none";
+            elements.checkBtn.style.display = "inline-block";
+            
+            createCounters(elements.counters1, gameState.num1);
+            createCounters(elements.counters2, gameState.num2);
+        }
+
+        function startTimer() {
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                updateTimerDisplay();
+                
+                const percentage = (gameState.timeLeft / gameState.levels[gameState.currentLevel].time) * 100;
+                elements.timerBar.style.width = `${percentage}%`;
+                
+                if (gameState.timeLeft <= 10) {
+                    elements.timerBar.style.backgroundColor = "#E74C3C";
+                }
+                
+                if (gameState.timeLeft <= 0) {
+                    clearTimer();
+                    showResult(`¡Tiempo! La respuesta es ${gameState.correctAnswer}`, false);
+                    updateStats(false);
+                }
+            }, 1000);
+        }
+
+        function createCounters(container, count) {
+            container.innerHTML = "";
+            for (let i = 0; i < count; i++) {
+                const counter = document.createElement("div");
+                counter.className = "counter";
+                counter.textContent = i + 1;
+                container.appendChild(counter);
+            }
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseInt(elements.answer.value);
+            
+            if (isNaN(userAnswer)) {
+                showResult("¡Escribe un número!", false);
+                return;
+            }
+            
+            clearTimer();
+            
+            if (userAnswer === gameState.correctAnswer) {
+                showResult("¡Correcto! 🎉", true);
+            } else {
+                showResult(`¡Oops! La respuesta es ${gameState.correctAnswer}`, false);
+            }
+        }
+
+        function showResult(message, isCorrect) {
+            elements.resultMessage.textContent = message;
+            elements.resultMessage.className = isCorrect ? "correct" : "wrong";
+            elements.checkBtn.style.display = "none";
+            elements.nextBtn.style.display = "inline-block";
+            updateStats(isCorrect);
+        }
+
+        function updateStats(isCorrect) {
+            gameState.stats.totalActividades += 1;
+            
+            if (isCorrect) {
+                gameState.stats.multiplicacion.correctas += 1;
+                gameState.stats.totalCorrectas += 1;
+            } else {
+                gameState.stats.multiplicacion.incorrectas += 1;
+            }
+
+            localStorage.setItem("stats", JSON.stringify(gameState.stats));
+            updateScoreDisplay();
+        }
+
+        function nextExercise() {
+            initGame();
+        }
+
+        function showHelp() {
+            // Pausar el temporizador mientras se muestra la ayuda
+            clearTimer();
+            
+            // Actualizar todos los números en el modal de ayuda
+            updateHelpNumbers();
+            
+            // Reiniciar los pasos
+            gameState.currentStep = 1;
+            updateHelpSteps();
+            
+            // Mostrar el modal
+            elements.helpModal.style.display = "flex";
+            
+            // Configurar la visualización de la cuadrícula
+            setupVisualGrid();
+            
+            // Configurar el ejemplo de suma
+            setupSumExample();
+        }
+
+        function updateHelpNumbers() {
+            // Actualizar todos los números en la ayuda
+            elements.helpNum1.textContent = gameState.num1;
+            elements.helpNum2.textContent = gameState.num2;
+            
+            elements.currentNum1.textContent = gameState.num1;
+            elements.currentNum2.textContent = gameState.num2;
+            elements.sumNum1.textContent = gameState.num1;
+            elements.sumNum2.textContent = gameState.num2;
+            elements.rowsNum.textContent = gameState.num1;
+            elements.colsNum.textContent = gameState.num2;
+            elements.finalNum1.textContent = gameState.num1;
+            elements.finalNum2.textContent = gameState.num2;
+            elements.finalResult.textContent = gameState.correctAnswer;
+        }
+
+        function setupSumExample() {
+            elements.sumExample.innerHTML = '';
+            
+            let sumText = '';
+            for (let i = 0; i < gameState.num2; i++) {
+                if (i > 0) sumText += ' + ';
+                sumText += gameState.num1;
+            }
+            sumText += ' = ' + gameState.correctAnswer;
+            
+            elements.sumExample.textContent = sumText;
+        }
+
+        function setupVisualGrid() {
+            elements.visualGrid.innerHTML = "";
+            elements.visualGrid.style.gridTemplateColumns = `repeat(${gameState.num2}, 30px)`;
+            
+            let total = 0;
+            for (let i = 0; i < gameState.num1; i++) {
+                for (let j = 0; j < gameState.num2; j++) {
+                    const cell = document.createElement("div");
+                    cell.className = "grid-cell";
+                    cell.textContent = (i * gameState.num2) + j + 1;
+                    elements.visualGrid.appendChild(cell);
+                    total++;
+                }
+            }
+            
+            elements.totalElements.textContent = total;
+        }
+
+        function hideHelp() {
+            elements.helpModal.style.display = "none";
+            // Reanudar el temporizador si aún queda tiempo
+            if (gameState.timeLeft > 0) {
+                startTimer();
+            }
+        }
+
+        function updateHelpSteps() {
+            // Ocultar todos los pasos
+            elements.step1.classList.remove("current-step");
+            elements.step2.classList.remove("current-step");
+            elements.step3.classList.remove("current-step");
+            
+            // Mostrar el paso actual
+            document.getElementById(`step${gameState.currentStep}`).classList.add("current-step");
+            
+            // Actualizar botones de navegación
+            elements.prevStepBtn.disabled = gameState.currentStep === 1;
+            elements.nextStepBtn.textContent = gameState.currentStep === 3 ? "Finalizar" : "Siguiente";
+        }
+
+        function nextStep() {
+            if (gameState.currentStep < 3) {
+                gameState.currentStep++;
+                updateHelpSteps();
+            } else {
+                hideHelp();
+            }
+        }
+
+        function prevStep() {
+            if (gameState.currentStep > 1) {
+                gameState.currentStep--;
+                updateHelpSteps();
+            }
+        }
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /* ======= Funciones para aplicar tema y color ======= */
+        function applyTheme(tema) {
+            const body = document.body;
+            switch (tema) {
+                case "pastel":
+                    body.style.backgroundColor = "#E2F0F9";
+                    body.style.color = "#5E548E";
+                    break;
+                case "rosa":
+                    body.style.backgroundColor = "#ffc9e7";
+                    body.style.color = "";
+                    break;
+                case "azul":
+                    body.style.backgroundColor = "#D6EAF8";
+                    body.style.color = "";
+                    break;
+                case "arena":
+                    body.style.backgroundColor = "#FDEBD0";
+                    body.style.color = "";
+                    break;
+                case "lavanda":
+                    body.style.backgroundColor = "#EBDEF0";
+                    body.style.color = "";
+                    break;
+                case "contraste":
+                    body.style.backgroundColor = "#474747ff";
+                    body.style.color = "";
+                    break;
+                default:
+                    body.style.backgroundColor = "";
+                    body.style.color = "";
+            }
+        }
+
+        function applyAccentColor(color) {
+            let colorPrimario;
+            switch (color) {
+                case "azul": colorPrimario = "#5DADE2"; break;
+                case "naranja": colorPrimario = "#F5B041"; break;
+                case "morado": colorPrimario = "#9B59B6"; break;
+                case "rojo": colorPrimario = "#EC7063"; break;
+                case "turquesa": colorPrimario = "#48C9B0"; break;
+                case "verde":
+                default: colorPrimario = "#84A59D";
+            }
+
+            document.documentElement.style.setProperty('--color-primary', colorPrimario);
+
+            // Aplicar el color a los elementos
+            const header = document.querySelector('.user-header');
+            const welcomePanel = document.querySelector('.welcome-panel');
+            const buttons = document.querySelectorAll('.btn-guardar');
+            const levelActive = document.querySelector('.level-btn.active');
+            const timerBar = document.querySelector('.timer-bar');
+            const counters = document.querySelectorAll('.counter');
+            const helpBtn = document.getElementById('help-btn');
+            const answer = document.getElementById('answer');
+            
+            if (header) header.style.backgroundColor = colorPrimario;
+            if (welcomePanel) welcomePanel.style.background = `linear-gradient(135deg, ${colorPrimario}, ${lightenColor(colorPrimario, 20)})`;
+            if (buttons) buttons.forEach(btn => btn.style.backgroundColor = colorPrimario);
+            if (levelActive) levelActive.style.backgroundColor = colorPrimario;
+            if (timerBar) timerBar.style.backgroundColor = colorPrimario;
+            if (counters) counters.forEach(c => c.style.backgroundColor = colorPrimario);
+            if (helpBtn) helpBtn.style.backgroundColor = colorPrimario;
+            if (answer) answer.style.borderColor = colorPrimario;
+            
+            // Actualizar el título h2
+            const h2 = document.querySelector('.activities-panel h2');
+            if (h2) h2.style.color = colorPrimario;
+        }
+
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+
+            return `#${(
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            ).toString(16).slice(1)}`;
+        }
+    });
+    </script>
 </body>
 </html>
